@@ -1,0 +1,39 @@
+# Dependabot checks dependencies and opens pull requests when updates are available.
+# Unity Package Manager packages in Packages/manifest.json are not normally handled by Dependabot.
+# This config keeps GitHub Actions updated, and NuGet too if your project has .csproj/package references.
+
+version: 2
+
+updates:
+  # Keeps GitHub Actions workflows updated, like actions/checkout, game-ci/unity-builder, etc.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "10:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Use this only if your Unity project has NuGet dependencies in .csproj files.
+  # If Dependabot finds no NuGet manifest, it just won't do anything useful here.
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "10:30"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "nuget"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
